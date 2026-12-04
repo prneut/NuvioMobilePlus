@@ -14,9 +14,13 @@
 
 ## Nuvio Mobile Plus Fork
 
-This fork (`Nuvio Mobile Plus`) brings additional enhancements on top of official Nuvio Mobile:
+This fork (`Nuvio Mobile Plus`, currently built on official **Nuvio 1.0.1** stable + upstream `main` libass v0.0.15 perf updates as **v1.0.3**) brings additional enhancements on top of official Nuvio Mobile:
+- **Dedicated Multi-Episode Series Download Screen**: Tapping download on any series brings up an intuitive selection screen to pick seasons and multi-select episodes for batch downloading with "Select All" / "Deselect All" options.
+- **Sequential Rate-Limited Batch Downloader**: Intelligently processes batch episode downloads one at a time in chronological order, with built-in pacing buffers to prevent debrid and scraper rate-limiting.
+- **Live In-App & Notification Batch Progress**: Real-time batch progress banners in the Downloads screen and Series Download screen, plus live episode count indicators (e.g. `(2 of 6)`) directly in the Android notification drawer.
+- **Dedicated Auto-Download Scope Settings**: Choose completely separate stream providers, addons, and plugins for auto-downloading as opposed to auto-playing.
+- **Autoplay Download Max File Size Limit**: Configurable max size slider in Stream Settings (default: 5 GB, customizable up to 20 GB or Unlimited) to prevent accidentally downloading huge 30GB+ remuxes.
 - **1-Click Movie & Episode Download**: Direct download trigger on the details screen, poster zoom overlay, and season episode list.
-- **Autoplay Download Max File Size Limit**: Configurable max size slider in Stream Auto-Play Settings (default: 5 GB, customizable up to 20 GB or Unlimited) to prevent accidentally downloading huge 30GB+ remuxes.
 - **Background Download Queue**: Downloads route directly to the native background scheduler without initiating playback.
 - **Skip Next Controls**: Dedicated Next Episode player button in center player controls.
 - **Custom In-App Updates**: Seamless update checks pointing to `prneut/NuvioMobilePlus`.
