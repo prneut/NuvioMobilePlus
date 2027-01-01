@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import com.nuvio.app.features.downloads.DownloadItem
 import com.nuvio.app.features.downloads.DownloadsScreen
 import com.nuvio.app.features.downloads.SeriesDownloadScreen
+import com.nuvio.app.navigation.DetailRoute
 import com.nuvio.app.navigation.DownloadShowRoute
 import com.nuvio.app.navigation.DownloadsRoute
 import com.nuvio.app.navigation.NuvioNavigator
@@ -20,6 +21,7 @@ internal fun DownloadsDestination(
     DownloadsScreen(
         onBack = onBack,
         onOpenDownload = onOpenDownload,
+        onOpenDetails = navController::openDownloadDetails,
         onNavigateToShow = if (useNativeNavigation) {
             { showId, title -> navController.navigate(DownloadShowRoute(showId, title)) }
         } else {
@@ -38,6 +40,7 @@ internal fun DownloadShowDestination(
     DownloadsScreen(
         onBack = onBack,
         onOpenDownload = onOpenDownload,
+        onOpenDetails = navController::openDownloadDetails,
         initialShowId = route.showId,
         onBackFromShow = onBack,
     )
@@ -53,5 +56,15 @@ internal fun SeriesDownloadDestination(
         metaId = route.metaId,
         initialSeasonNumber = route.initialSeason,
         onBack = onBack,
+    )
+}
+
+private fun NuvioNavigator.openDownloadDetails(item: DownloadItem) {
+    navigate(
+        DetailRoute(
+            type = item.parentMetaType,
+            id = item.parentMetaId,
+            title = item.title,
+        ),
     )
 }

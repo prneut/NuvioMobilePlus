@@ -413,13 +413,13 @@ object SeriesBatchDownloadManager {
                 stream = resolvedPlayableStream,
             )
 
-            if (enqueueResult == DownloadEnqueueResult.MissingUrl || enqueueResult == DownloadEnqueueResult.UnsupportedFormat) {
+            if (enqueueResult != DownloadEnqueueResult.Started && enqueueResult != DownloadEnqueueResult.Replaced) {
                 mutex.withLock {
                     _batchState.update { current ->
                         current.copy(
                             currentActiveKey = null,
                             items = current.items.map {
-                                if (it.key == itemKey) it.copy(status = BatchEpisodeStatus.Failed, errorMessage = "Unsupported stream URL") else it
+                                if (it.key == itemKey) it.copy(status = BatchEpisodeStatus.Failed, errorMessage = enqueueResult.toastMessage()) else it
                             },
                         )
                     }

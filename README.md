@@ -14,7 +14,7 @@
 
 ## Nuvio Mobile Plus Fork
 
-This fork (`Nuvio Mobile Plus`, currently built on official **Nuvio 1.0.1** stable + upstream `main` libass v0.0.15 perf updates as **v1.0.3**) brings additional enhancements on top of official Nuvio Mobile:
+This fork (`Nuvio Mobile Plus`, currently built on official **Nuvio 1.1.0** stable as **v1.1.2**) brings additional enhancements on top of official Nuvio Mobile:
 - **Dedicated Multi-Episode Series Download Screen**: Tapping download on any series brings up an intuitive selection screen to pick seasons and multi-select episodes for batch downloading with "Select All" / "Deselect All" options.
 - **Sequential Rate-Limited Batch Downloader**: Intelligently processes batch episode downloads one at a time in chronological order, with built-in pacing buffers to prevent debrid and scraper rate-limiting.
 - **Live In-App & Notification Batch Progress**: Real-time batch progress banners in the Downloads screen and Series Download screen, plus live episode count indicators (e.g. `(2 of 6)`) directly in the Android notification drawer.
@@ -30,6 +30,7 @@ This fork (`Nuvio Mobile Plus`, currently built on official **Nuvio 1.0.1** stab
 - [Android APK (GitHub Releases)](https://github.com/prneut/NuvioMobilePlus/releases/latest)
 - [Android on Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app)
 - iOS via AltStore or SideStore: add [this source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store.json) in the app's Sources section, then install Nuvio.
+- iOS beta builds: add [the beta source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store-beta.json) instead to get pre-releases as well.
 
 ## Build from source
 
